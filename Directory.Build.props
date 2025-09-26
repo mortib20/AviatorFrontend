@@ -1,0 +1,10 @@
+﻿<Project>
+    <PropertyGroup>
+        <Description>App</Description>
+        <TargetFramework>net9.0</TargetFramework>
+        <LangVersion>13</LangVersion>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <ImplicitUsings>true</ImplicitUsings>
+        <AutoIncrementPackageRevision>true</AutoIncrementPackageRevision>
+    </PropertyGroup>
+</Project>
