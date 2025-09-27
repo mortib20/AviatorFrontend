@@ -1,5 +1,3 @@
-using System.Net.Mime;
-using System.Reflection;
 using Serilog;
 using Serilog.Events;
 
@@ -31,8 +29,33 @@ public abstract class Program
 
             builder.Services.AddSerilog();
 
+            builder.Services.AddControllers();
+            
+            builder.Services.AddSwaggerGen();
+
             var app = builder.Build();
 
+            app.MapControllers();
+            
+            app.UseSwagger();
+            app.UseSwaggerUI(s =>
+            {
+                s.EnableFilter();
+                s.EnableDeepLinking();
+                s.EnableSwaggerDocumentUrlsEndpoint();
+                s.EnableTryItOutByDefault();
+                s.EnableValidator();
+                
+                s.DisplayOperationId();
+                s.DisplayRequestDuration();
+                
+                s.ShowCommonExtensions();
+                s.ShowExtensions();
+
+                s.ExposeSwaggerDocumentUrlsRoute = true;
+            });
+            app.MapSwagger();
+            
             app.MapGet("/", () => "Hello World!");
 
             app.Run();
